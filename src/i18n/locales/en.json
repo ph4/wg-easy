@@ -162,6 +162,7 @@
       "suggestDesc": "Choose a IP-Address or Hostname for the Host field"
     },
     "interface": {
+      "amnezia": "Amnezia",
       "cidrSuccess": "Changed CIDR",
       "device": "Device",
       "deviceDesc": "Ethernet device the wireguard traffic should be forwarded through",

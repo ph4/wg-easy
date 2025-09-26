@@ -20,6 +20,70 @@ export const safeStringRefine = z
 
 export const EnabledSchema = z.boolean({ message: t('zod.enabled') });
 
+export function emptyToNull(arg: unknown) {
+  if (typeof arg !== 'string') {
+    return arg;
+  }
+  if (arg.trim() === '') {
+    return null;
+  }
+  return arg;
+}
+
+export const JcSchema = z.preprocess(
+  emptyToNull,
+  z
+    .number({ message: t('zod.jc') })
+    .min(0, { message: t('zod.jc') })
+    .max(128, { message: t('zod.jc') })
+    .nullable()
+);
+
+export const JminSchema = z.preprocess(
+  emptyToNull,
+  z
+    .number({ message: t('zod.jmin') })
+    .min(0, { message: t('zod.jmin') })
+    .max(1279, { message: t('zod.jmin') })
+    .nullable()
+);
+
+export const JmaxSchema = z.preprocess(
+  emptyToNull,
+  z
+    .number({ message: t('zod.jmax') })
+    .min(0, { message: t('zod.jmax') })
+    .max(1280, { message: t('zod.jmax') })
+    .nullable()
+);
+
+export const S1Schema = z.preprocess(
+  emptyToNull,
+  z
+    .number({ message: t('zod.s1') })
+    .min(0, { message: t('zod.s1') })
+    .max(1132, { message: t('zod.s1') })
+    .nullable()
+);
+
+export const S2Schema = z.preprocess(
+  emptyToNull,
+  z
+    .number({ message: t('zod.s2') })
+    .min(0, { message: t('zod.s2') })
+    .max(1188, { message: t('zod.s2') })
+    .nullable()
+);
+
+export const HSchema = z.preprocess(
+  emptyToNull,
+  z
+    .number({ message: t('zod.h') })
+    .min(5, { message: t('zod.h') })
+    .max(2147483647, { message: t('zod.h') })
+    .nullable()
+);
+
 export const MtuSchema = z
   .number({ message: t('zod.mtu') })
   .min(1280, { message: t('zod.mtu') })

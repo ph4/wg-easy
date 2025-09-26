@@ -13,6 +13,15 @@ export const wgInterface = sqliteTable('interfaces_table', {
   ipv4Cidr: text('ipv4_cidr').notNull(),
   ipv6Cidr: text('ipv6_cidr').notNull(),
   mtu: int().notNull(),
+  jC: int(),
+  jMin: int(),
+  jMax: int(),
+  s1: int(),
+  s2: int(),
+  h1: int(),
+  h2: int(),
+  h3: int(),
+  h4: int(),
   // does nothing yet
   enabled: int({ mode: 'boolean' }).notNull(),
   createdAt: text('created_at')
